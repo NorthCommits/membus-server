@@ -13,6 +13,7 @@ class WriteRequest(BaseModel):
     scope_id: str = Field(..., description="ID for the scope (user_id, session_id, etc.)")
     namespace: Optional[str] = Field(None, description="Optional sub-namespace within scope")
     ttl: Optional[int] = Field(None, description="Time-to-live in seconds (None = no expiry)")
+    adapter: Optional[str] = Field(None, description="Adapter to use (memory, redis, supabase, chroma)")
 
 
 class ReadRequest(BaseModel):
@@ -20,6 +21,7 @@ class ReadRequest(BaseModel):
     scope: Scope
     scope_id: str
     namespace: Optional[str] = None
+    adapter: Optional[str] = None
 
 
 class ManageRequest(BaseModel):
@@ -27,12 +29,14 @@ class ManageRequest(BaseModel):
     scope_id: str
     operation: ManageOperation
     namespace: Optional[str] = None
+    adapter: Optional[str] = None
 
 
 class FlushRequest(BaseModel):
     scope: Scope
     scope_id: str
     namespace: Optional[str] = None
+    adapter: Optional[str] = None
 
 
 class WriteResponse(BaseModel):

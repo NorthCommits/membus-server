@@ -1,27 +1,23 @@
 from pydantic_settings import BaseSettings
-from typing import Literal
 
 
 class Settings(BaseSettings):
-    # Adapter selection
-    adapter: Literal["memory", "redis", "supabase", "chroma"] = "memory"
-
     # API auth
     api_key: str = ""
 
     # OpenAI (used by manage() for LLM-powered compression/pruning)
     openai_api_key: str = ""
 
-    # Redis
-    redis_url: str = "redis://localhost:6379"
+    # Redis — leave empty to skip this adapter
+    redis_url: str = ""
 
-    # Supabase
+    # Supabase — leave empty to skip this adapter
     supabase_url: str = ""
     supabase_key: str = ""
     supabase_table: str = "membus_memories"
 
-    # ChromaDB
-    chroma_host: str = "localhost"
+    # ChromaDB — leave empty to skip this adapter
+    chroma_host: str = ""
     chroma_port: int = 8000
     chroma_collection: str = "membus"
 
